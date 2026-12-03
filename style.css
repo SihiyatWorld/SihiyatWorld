@@ -1,73 +1,191 @@
+
+/* =================================
+   عالم الصحيات - الهوية البصرية
+   ================================= */
+
+:root {
+    --green: #123c32;
+    --green-light: #1d5948;
+    --gold: #c9a34a;
+    --background: #f5f6f2;
+    --white: #ffffff;
+    --text: #26352f;
+    --muted: #68776f;
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f2f6f9;
-  color: #222;
-  direction: rtl;
-  text-align: right;
-  line-height: 1.8;
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.8;
 }
+
+/* رأس الصفحة */
+
 header {
-  background: linear-gradient(135deg, #0a6ebd, #00a8a8);
-  color: white;
-  padding: 30px 20px;
-  text-align: center;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: var(--white);
+    text-align: center;
+    padding: 42px 15px;
+    border-bottom: 5px solid var(--gold);
 }
+
 header h1 {
-  font-size: 28px;
-  margin-bottom: 10px;
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #f1d58d;
 }
+
 header p {
-  font-size: 16px;
-  opacity: 0.9;
+    font-size: 16px;
+    color: #f0eee5;
 }
-nav {
-  background: white;
-  padding: 15px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-}
-nav a {
-  color: #0a6ebd;
-  text-decoration: none;
-  margin: 0 10px;
-  font-weight: bold;
-  font-size: 15px;
-}
+
+/* المحتوى الرئيسي */
+
 main {
-  max-width: 900px;
-  margin: 20px auto;
-  padding: 0 15px;
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
 }
-section {
-  background: white;
-  border-radius: 15px;
-  padding: 25px 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+
+/* الترحيب */
+
+.welcome {
+    background: var(--white);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 16px;
+    border-right: 5px solid var(--gold);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    margin-bottom: 35px;
 }
-section h2 {
-  color: #0a6ebd;
-  font-size: 22px;
-  margin-bottom: 10px;
-  border-right: 5px solid #00a8a8;
-  padding-right: 12px;
+
+.welcome h2 {
+    color: var(--green);
+    font-size: 24px;
+    margin-bottom: 8px;
 }
-section p {
-  color: #555;
-  font-size: 16px;
+
+.welcome p {
+    color: var(--muted);
+    font-size: 16px;
 }
+
+/* عنوان الأقسام */
+
+main > h2 {
+    color: var(--green);
+    font-size: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+main > h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin: 8px auto 0;
+    border-radius: 5px;
+}
+
+/* بطاقات الأقسام */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.item {
+    background: var(--white);
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #e8e8df;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 22px rgba(18, 60, 50, 0.13);
+    border-color: var(--gold);
+}
+
+.item span {
+    display: block;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.item h3 {
+    color: var(--green);
+    font-size: 18px;
+}
+
+/* تذييل الصفحة */
+
 footer {
-  background: #0a2a44;
-  color: white;
-  text-align: center;
-  padding: 25px 15px;
-  margin-top: 30px;
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 45px;
+    border-top: 3px solid var(--gold);
+    font-size: 14px;
 }
-footer h2 {
-  margin-bottom: 10px;
-  }
+
+/* تحسين عرض الهاتف */
+
+@media (max-width: 650px) {
+    header {
+        padding: 32px 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .item {
+        padding: 22px 8px;
+    }
+
+    .item span {
+        font-size: 36px;
+    }
+
+    .item h3 {
+        font-size: 15px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 350px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
