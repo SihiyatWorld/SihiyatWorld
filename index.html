@@ -4,66 +4,379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عالم الصحيات</title>
+    <meta name="theme-color" content="#123e35">
+    <title>عالم الصحيات | كل ما تحتاجه لمنزلك</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f6f8f5;
+            color: #24352f;
+        }
+
+        header {
+            background: #123e35;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            font-size: 42px;
+            margin-bottom: 5px;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 30px;
+        }
+
+        header p {
+            color: #e4d19b;
+            margin: 10px 0;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 14px 8px;
+            text-align: center;
+            border-bottom: 2px solid #d3b45b;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #123e35;
+            text-decoration: none;
+            margin: 5px 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #b18b32;
+        }
+
+        .welcome {
+            background: linear-gradient(135deg, #164d40, #26735c);
+            color: white;
+            text-align: center;
+            padding: 45px 15px;
+            margin: 20px auto;
+            border-radius: 14px;
+            max-width: 1150px;
+        }
+
+        .welcome h2 {
+            font-size: 26px;
+            margin-top: 0;
+        }
+
+        .welcome p {
+            line-height: 2;
+            font-size: 16px;
+        }
+
+        .search-area {
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .search-area input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #d3b45b;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            text-align: right;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 10px 15px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #123e35;
+            margin: 35px 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .item {
+            display: block;
+            background: white;
+            padding: 25px 15px;
+            border-radius: 13px;
+            text-align: center;
+            text-decoration: none;
+            color: #123e35;
+            border: 1px solid #e4e8e2;
+            border-bottom: 4px solid #c5a34d;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+        }
+
+        .item .emoji {
+            display: block;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .item h3 {
+            margin: 8px 0;
+            font-size: 18px;
+        }
+
+        .item p {
+            color: #69766f;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .content-section {
+            background: white;
+            margin: 35px 0;
+            padding: 25px 20px;
+            border-radius: 12px;
+            border-right: 5px solid #c5a34d;
+            scroll-margin-top: 90px;
+        }
+
+        .content-section h2 {
+            color: #164d40;
+        }
+
+        .content-section p {
+            line-height: 2;
+        }
+
+        .contact {
+            background: #e9f0eb;
+            text-align: center;
+            padding: 30px 15px;
+            border-radius: 12px;
+            margin: 30px 0;
+            scroll-margin-top: 90px;
+        }
+
+        .contact h2 {
+            color: #123e35;
+        }
+
+        footer {
+            background: #123e35;
+            color: white;
+            text-align: center;
+            padding: 22px 10px;
+            line-height: 2;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            .item {
+                padding: 20px 8px;
+            }
+
+            .item h3 {
+                font-size: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 12px;
+            }
+
+            .welcome {
+                margin: 12px;
+                padding: 30px 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
+    <div class="logo">🏠</div>
     <h1>عالم الصحيات</h1>
     <p>كل ما تحتاجه لمنزلك في مكان واحد</p>
 </header>
 
+<nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#maintenance">الصيانة</a>
+    <a href="#contact">اتصل بنا</a>
+</nav>
+
+<div class="welcome" id="home">
+    <h2>أهلاً بكم في عالم الصحيات</h2>
+    <p>
+        وجهتك المتكاملة لكل ما يتعلق بمنزلك.
+        اكتشف الأدوات الصحية والمنزلية،
+        والمخططات الهندسية والتصاميم،
+        وخدمات الصيانة والتركيب.
+    </p>
+</div>
+
+<div class="search-area">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="🔍 ابحث عن القسم الذي تريده..."
+        oninput="searchSections()"
+    >
+</div>
+
 <main>
 
-    <section class="welcome">
-        <h2>مرحباً بك في عالم الصحيات!</h2>
-        <p>الأدوات الصحية والمخططات الهندسية في العراق</p>
+    <h2 class="section-title" id="categories">
+        اكتشف أقسام عالم الصحيات
+    </h2>
+
+    <div class="grid" id="sectionsGrid">
+
+        <a class="item" href="#sanitary" data-search="الأدوات الصحية صحيات حمامات مغاسل">
+            <span class="emoji">🚿</span>
+            <h3>الأدوات الصحية</h3>
+            <p>كل ما يتعلق بالحمامات والمطابخ والتجهيزات الصحية.</p>
+        </a>
+
+        <a class="item" href="#home-tools" data-search="الأدوات المنزلية المنزل أدوات">
+            <span class="emoji">🏠</span>
+            <h3>الأدوات المنزلية</h3>
+            <p>مستلزمات وأدوات تساعدك في تجهيز منزلك.</p>
+        </a>
+
+        <a class="item" href="#engineering" data-search="المخططات الهندسية هندسة بناء">
+            <span class="emoji">📐</span>
+            <h3>المخططات الهندسية</h3>
+            <p>مخططات هندسية للمنازل والمشاريع.</p>
+        </a>
+
+        <a class="item" href="#designs" data-search="التصاميم المنزلية ديكور تصميم">
+            <span class="emoji">🏡</span>
+            <h3>التصاميم المنزلية</h3>
+            <p>أفكار وتصاميم عصرية للمنازل والديكورات.</p>
+        </a>
+
+        <a class="item" href="#maintenance" data-search="الصيانة والتركيب سباك فني تصليح">
+            <span class="emoji">🔧</span>
+            <h3>الصيانة والتركيب</h3>
+            <p>خدمات الفنيين والسباكين وأعمال التركيب.</p>
+        </a>
+
+        <a class="item" href="#contact" data-search="اتصل بنا تواصل معنا">
+            <span class="emoji">📞</span>
+            <h3>اتصل بنا</h3>
+            <p>تواصل معنا للاستفسارات والمقترحات.</p>
+        </a>
+
+    </div>
+
+    <section class="content-section" id="sanitary">
+        <h2>🚿 الأدوات الصحية</h2>
+        <p>قسم متخصص بالأدوات الصحية ومستلزمات الحمامات والمطابخ.</p>
+        <p>سيتم عرض المنتجات والصور والأسعار ومعلومات الشركات هنا.</p>
     </section>
 
-    <h2>أقسام التطبيق</h2>
+    <section class="content-section" id="home-tools">
+        <h2>🏠 الأدوات المنزلية</h2>
+        <p>اكتشف الأدوات والمستلزمات المنزلية التي تحتاجها لتجهيز منزلك.</p>
+        <p>سيتم إضافة المنتجات والتفاصيل والأسعار هنا.</p>
+    </section>
 
-    <section class="grid">
+    <section class="content-section" id="engineering">
+        <h2>📐 المخططات الهندسية</h2>
+        <p>قسم للمخططات الهندسية بمختلف المساحات والتصاميم.</p>
+        <p>سندعم عرض المخططات ثنائية الأبعاد 2D وثلاثية الأبعاد 3D.</p>
+    </section>
 
-        <div class="item">
-            <span>🚿</span>
-            <h3>الأدوات الصحية</h3>
-        </div>
+    <section class="content-section" id="designs">
+        <h2>🏡 التصاميم المنزلية</h2>
+        <p>أفكار وتصاميم داخلية وخارجية تساعدك في اختيار شكل منزلك.</p>
+        <p>سيتم إضافة الصور والتصاميم ومعلوماتها هنا.</p>
+    </section>
 
-        <div class="item">
-            <span>🚽</span>
-            <h3>الأدوات المنزلية</h3>
-        </div>
+    <section class="content-section" id="maintenance">
+        <h2>🔧 الصيانة والتركيب</h2>
+        <p>قسم يجمع السباكين والفنيين وأصحاب الخبرة في أعمال الصيانة والتركيب.</p>
+        <p>سيتم تخصيص مساحة للفنيين لنشر أعمالهم وصور مشاريعهم، ليتمكن الزبائن من مشاهدة الأعمال وطلب الخدمات.</p>
+    </section>
 
-        <div class="item">
-            <span>📐</span>
-            <h3>المخططات الهندسية</h3>
-        </div>
-
-        <div class="item">
-            <span>🏠</span>
-            <h3>التصاميم المنزلية</h3>
-        </div>
-
-        <div class="item">
-            <span>🛠️</span>
-            <h3>الصيانة والتركيب</h3>
-        </div>
-
-        <div class="item">
-            <span>📞</span>
-            <h3>اتصل بنا</h3>
-        </div>
-
+    <section class="contact" id="contact">
+        <h2>📞 اتصل بنا</h2>
+        <p>نسعد باستقبال استفساراتكم ومقترحاتكم.</p>
+        <p>سيتم إضافة وسائل التواصل الرسمية هنا.</p>
     </section>
 
 </main>
 
 <footer>
-    عالم الصحيات © 2026
+    <p>عالم الصحيات © 2026</p>
+    <p>كل ما تحتاجه لمنزلك في مكان واحد</p>
 </footer>
-<a href="https://wa.me/9647707331384" style="position:fixed;bottom:20px;left:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:9999;">💬</a>
+
+<script>
+    function searchSections() {
+        const input = document.getElementById("searchInput");
+        const searchValue = input.value.trim().toLowerCase();
+        const items = document.querySelectorAll("#sectionsGrid .item");
+
+        items.forEach(function(item) {
+            const text = (
+                item.innerText + " " +
+                item.getAttribute("data-search")
+            ).toLowerCase();
+
+            item.classList.toggle(
+                "hidden",
+                !text.includes(searchValue)
+            );
+        });
+    }
+</script>
+
 </body>
 </html>
-
